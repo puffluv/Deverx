@@ -1,4 +1,4 @@
-# Sonic Atelier Portfolio
+# Deverx Portfolio
 
 A modern portfolio website built with Next.js 14 (App Router), React, and TypeScript.
 
