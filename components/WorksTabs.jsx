@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import WorkCard from "./WorkCard";
@@ -26,9 +26,6 @@ const typeMap = {
 export default function WorksTabs({ works, initialTab = "all", lang = "ru", copy }) {
   const currentTabs = tabs[lang] || tabs.ru;
   const [activeTab, setActiveTab] = useState(currentTabs.some((t) => t.value === initialTab) ? initialTab : "all");
-  const [selectedYears, setSelectedYears] = useState([]);
-  const [selectedClients, setSelectedClients] = useState([]);
-  const [selectedFormats, setSelectedFormats] = useState([]);
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("newest");
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -37,10 +34,6 @@ export default function WorksTabs({ works, initialTab = "all", lang = "ru", copy
   const activeButtonRef = useRef(null);
   const searchRef = useRef(null);
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
-
-  const years = useMemo(() => Array.from(new Set(works.map((item) => item.year))).sort((a, b) => Number(b) - Number(a)), [works]);
-  const clients = useMemo(() => Array.from(new Set(works.map((item) => item.client))).sort(), [works]);
-  const formats = useMemo(() => Array.from(new Set(works.map((item) => item.type))).sort(), [works]);
 
   const activeTabConfig = useMemo(() => currentTabs.find((tab) => tab.value === activeTab) || currentTabs[0], [activeTab, currentTabs]);
 
@@ -55,19 +48,15 @@ export default function WorksTabs({ works, initialTab = "all", lang = "ru", copy
 
   const filteredWorks = useMemo(() => {
     const filtered = filteredByTab.filter((item) => {
-      const yearMatch = selectedYears.length ? selectedYears.includes(item.year) : true;
-      const clientMatch = selectedClients.length ? selectedClients.includes(item.client) : true;
-      const formatMatch = selectedFormats.length ? selectedFormats.includes(item.type) : true;
       const haystack = `${item.title} ${item.client} ${item.category} ${item.summaryRu} ${item.summaryEn}`.toLowerCase();
       const searchMatch = search.trim() ? haystack.includes(search.trim().toLowerCase()) : true;
-      return yearMatch && clientMatch && formatMatch && searchMatch;
+      return searchMatch;
     });
 
     if (sortBy === "newest") return [...filtered].sort((a, b) => Number(b.year) - Number(a.year));
     if (sortBy === "oldest") return [...filtered].sort((a, b) => Number(a.year) - Number(b.year));
-    if (sortBy === "client") return [...filtered].sort((a, b) => a.client.localeCompare(b.client, lang === "ru" ? "ru" : "en"));
     return filtered;
-  }, [filteredByTab, selectedYears, selectedClients, selectedFormats, search, sortBy, lang]);
+  }, [filteredByTab, search, sortBy, lang]);
 
   const updatePill = () => {
     if (!tabRowRef.current || !activeButtonRef.current) return;
@@ -107,18 +96,6 @@ export default function WorksTabs({ works, initialTab = "all", lang = "ru", copy
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
-
-  const toggleFromList = (value, list, setter) => {
-    setter(list.includes(value) ? list.filter((x) => x !== value) : [...list, value]);
-  };
-
-  const resetFilters = () => {
-    setSelectedYears([]);
-    setSelectedClients([]);
-    setSelectedFormats([]);
-    setSearch("");
-    setSortBy("newest");
-  };
 
   return (
     <div className="tabs-shell">
@@ -170,70 +147,16 @@ export default function WorksTabs({ works, initialTab = "all", lang = "ru", copy
           <select id="works-sort" value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
             <option value="newest">{copy.sortNewest}</option>
             <option value="oldest">{copy.sortOldest}</option>
-            <option value="client">{copy.sortClient}</option>
           </select>
         </label>
       </div>
 
-      <div className="works-layout">
-        <aside className="filters-panel">
-          <div className="filters-head">
-            <h3>{lang === "en" ? "Filters" : "Фильтры"}</h3>
-            <button type="button" className="reset-btn" onClick={resetFilters}>
-              {lang === "en" ? "Reset" : "Сбросить"}
-            </button>
-          </div>
-
-          <div className="filter-group">
-            <p>{lang === "en" ? "Year" : "Год"}</p>
-            <div className="filter-chips">
-              {years.map((year) => {
-                const active = selectedYears.includes(year);
-                return (
-                  <button key={year} type="button" className={`chip-btn ${active ? "active" : ""}`} onClick={() => toggleFromList(year, selectedYears, setSelectedYears)}>
-                    {year}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="filter-group">
-            <p>{lang === "en" ? "Client" : "Клиент"}</p>
-            <div className="filter-chips vertical">
-              {clients.map((client) => {
-                const active = selectedClients.includes(client);
-                return (
-                  <button key={client} type="button" className={`chip-btn ${active ? "active" : ""}`} onClick={() => toggleFromList(client, selectedClients, setSelectedClients)}>
-                    {client}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="filter-group">
-            <p>{lang === "en" ? "Format" : "Формат"}</p>
-            <div className="filter-chips">
-              {formats.map((format) => {
-                const active = selectedFormats.includes(format);
-                return (
-                  <button key={format} type="button" className={`chip-btn ${active ? "active" : ""}`} onClick={() => toggleFromList(format, selectedFormats, setSelectedFormats)}>
-                    {format}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </aside>
-
-        <div>
-          <p className="results-count">{copy.found}: {filteredWorks.length}</p>
-          <div className="works-grid works-grid-full works-grid-animated">
-            {filteredWorks.map((item) => (
-              <WorkCard key={item.slug} item={item} lang={lang} />
-            ))}
-          </div>
+      <div>
+        <p className="results-count">{copy.found}: {filteredWorks.length}</p>
+        <div className="works-grid works-grid-full works-grid-animated">
+          {filteredWorks.map((item) => (
+            <WorkCard key={item.slug} item={item} lang={lang} />
+          ))}
         </div>
       </div>
     </div>

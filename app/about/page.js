@@ -1,34 +1,21 @@
-﻿import SiteHeader from "../../components/SiteHeader";
+import SiteHeader from "../../components/SiteHeader";
 import LeadForm from "../../components/LeadForm";
 import InteractiveTimeline from "../../components/InteractiveTimeline";
 import ReelBackground from "../../components/ReelBackground";
 import { getLang, i18n, withLang } from "../../lib/i18n";
 
-const packages = {
-  ru: [
-    { name: "Start", price: "от 900$", text: "Короткие рекламные ролики и social контент. Sound design + финальный mix." },
-    { name: "Signature", price: "от 1900$", text: "Полный sound direction для бренд-фильма или кинематографичного проекта." },
-    { name: "Series", price: "по запросу", text: "Долгий цикл: эпизоды, кампании и единая звуковая система на сезон." }
-  ],
-  en: [
-    { name: "Start", price: "from $900", text: "Short-form advertising and social content. Sound design + final mix." },
-    { name: "Signature", price: "from $1900", text: "Full sound direction for branded films and cinematic projects." },
-    { name: "Series", price: "custom", text: "Long cycle: episodic campaigns with unified sonic system." }
-  ]
-};
-
 const steps = {
   ru: [
-    { title: "Бриф", text: "Цели, аудитория и желаемый эмоциональный результат." },
-    { title: "Дизайн", text: "Концепция звука, слои и ключевые драматургические точки." },
-    { title: "Микс", text: "Сведение, баланс, loudness и подготовка версий." },
-    { title: "Delivery", text: "Передача материалов и интеграция в финальный production." }
+    { title: "Анализ", text: "Я глубоко осмысляю сцену, чтобы ни одна деталь не осталась незамеченной." },
+    { title: "Дизайн", text: "Создаю концепцию звука, создаю уникальные звуки и расставляю драматургические точки." },
+    { title: "Сведение", text: "Собираю все элементы воедино, чтобы звук был плотным, чистым и с нужной громкостью." },
+    { title: "Доставка", text: "Отправляю готовую работу заказчику." }
   ],
   en: [
-    { title: "Brief", text: "Goals, audience and expected emotional outcome." },
-    { title: "Design", text: "Sonic concept, layering and key dramatic accents." },
-    { title: "Mix", text: "Mixing, balance, loudness and versioning." },
-    { title: "Delivery", text: "Final handoff and integration into production pipeline." }
+    { title: "Analysis", text: "I deeply analyze the scene so that no detail goes unnoticed." },
+    { title: "Design", text: "I create a sound concept, craft unique sounds and set dramatic accents." },
+    { title: "Mix", text: "I bring all elements together for a dense, clean sound at the right loudness." },
+    { title: "Delivery", text: "I deliver the finished work to the client." }
   ]
 };
 
@@ -56,31 +43,12 @@ export default function AboutPage({ searchParams }) {
       </section>
 
       <section>
-        <div className="container split-grid">
-          <article className="panel-block">
-            <h2 className="title small">{t.about.offerTitle}</h2>
-            <p className="subtitle">{t.about.offerText}</p>
-          </article>
-          <article className="panel-block">
-            <h2 className="title small">{t.about.timelineTitle}</h2>
-            <InteractiveTimeline steps={steps[lang]} />
-          </article>
-        </div>
-      </section>
-
-      <section>
         <div className="container">
           <div className="section-head">
-            <h2 className="title">{t.about.packagesTitle}</h2>
+            <h2 className="title">{t.about.timelineTitle}</h2>
           </div>
-          <div className="packages-grid">
-            {packages[lang].map((pack) => (
-              <article className="package-card" key={pack.name}>
-                <h3>{pack.name}</h3>
-                <p className="package-price">{pack.price}</p>
-                <p>{pack.text}</p>
-              </article>
-            ))}
+          <div className="process-block">
+            <InteractiveTimeline steps={steps[lang]} />
           </div>
         </div>
       </section>

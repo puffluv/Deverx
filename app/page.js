@@ -4,38 +4,28 @@ import WorkCard from "../components/WorkCard";
 import SiteHeader from "../components/SiteHeader";
 import ReelBackground from "../components/ReelBackground";
 import InteractiveTimeline from "../components/InteractiveTimeline";
+import LeadForm from "../components/LeadForm";
+import HeroEqualizer from "../components/HeroEqualizer";
+import ScrollReveal from "../components/ScrollReveal";
+import ScrollIndicator from "../components/ScrollIndicator";
 import { getWorks } from "../lib/works";
 import { getLang, i18n, withLang } from "../lib/i18n";
 
 const processItems = {
   ru: [
-    { title: "Бриф", text: "Определяю смысл, эмоцию и роль звука в структуре сцены." },
-    { title: "Дизайн", text: "Строю архитектуру звука: фолея, атмосферы, акценты и ритм." },
-    { title: "Микс", text: "Собираю плотный и чистый баланс под конкретную площадку." },
-    { title: "Delivery", text: "Отдаю готовые версии для кино, web, reels и презентаций." }
+    { title: "Анализ", text: "Я глубоко осмысляю сцену, чтобы ни одна деталь не осталась незамеченной." },
+    { title: "Дизайн", text: "Создаю концепцию звука, создаю уникальные звуки и расставляю драматургические точки." },
+    { title: "Сведение", text: "Собираю все элементы воедино, чтобы звук был плотным, чистым и с нужной громкостью." },
+    { title: "Доставка", text: "Отправляю готовую работу заказчику." }
   ],
   en: [
-    { title: "Brief", text: "Define emotion, narrative role and sonic direction for each scene." },
-    { title: "Design", text: "Build sound architecture: foley, ambience, impact and rhythm." },
-    { title: "Mix", text: "Shape a clean, dense and platform-specific final mix." },
-    { title: "Delivery", text: "Export release-ready versions for cinema, web and social formats." }
+    { title: "Analysis", text: "I deeply analyze the scene so that no detail goes unnoticed." },
+    { title: "Design", text: "I create a sound concept, craft unique sounds and set dramatic accents." },
+    { title: "Mix", text: "I bring all elements together for a dense, clean sound at the right loudness." },
+    { title: "Delivery", text: "I deliver the finished work to the client." }
   ]
 };
 
-const philosophyItems = {
-  ru: [
-    { title: "Звук как сюжет", text: "Каждый элемент ведет историю вперед и управляет вниманием." },
-    { title: "Эмоция до логики", text: "Сначала ощущение, потом объяснение. Звук должен работать без слов." },
-    { title: "Точность в деталях", text: "От micro-foley до мастер-громкости: все подчинено общей идее." }
-  ],
-  en: [
-    { title: "Sound as Story", text: "Every sonic detail advances narrative and controls attention." },
-    { title: "Emotion First", text: "Feeling first, explanation second. Sound should work without words." },
-    { title: "Precision in Detail", text: "From micro-foley to final loudness, every layer serves one vision." }
-  ]
-};
-
-const clientBadges = ["Orbital Pictures", "Voltis", "Mode Ligne", "Spark Motion", "Nova Studio", "Pulse Ads"];
 
 export default async function HomePage({ searchParams }) {
   const lang = getLang(searchParams);
@@ -78,18 +68,15 @@ export default async function HomePage({ searchParams }) {
     <main>
       <SiteHeader lang={lang} nav={t.nav} homeAnchors />
 
-      <section className="hero" id="top">
-        <ReelBackground
-          className="hero-reel"
-          overlayClass="hero-reel-overlay"
-          sources={[
-            { src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", type: "video/mp4" }
-          ]}
-        />
+      <ScrollIndicator />
+
+      <section className="hero hero-centered" id="top">
+        <HeroEqualizer />
         <div className="hero-orb hero-orb-left" data-parallax data-speed="0.18" />
         <div className="hero-orb hero-orb-right" data-parallax data-speed="0.12" />
-        <div className="container hero-grid">
-          <div className="hero-copy">
+        <div className="hero-glow" />
+        <div className="container">
+          <div className="hero-copy hero-copy-center">
             <div className="label reveal delay-1">{t.home.label}</div>
             <h1>
               {headingStart}
@@ -101,9 +88,9 @@ export default async function HomePage({ searchParams }) {
               <Link className="btn btn-primary" href={withLang("/works", lang)}>
                 {t.home.ctaCases}
               </Link>
-              <Link className="btn btn-ghost" href={withLang("/about", lang)}>
-                {t.home.ctaStart}
-              </Link>
+              <a className="btn btn-ghost" href="#contacts">
+                {lang === "en" ? "Contact" : "Связаться"}
+              </a>
             </div>
             <div className="hero-stats">
               <article className="stat">
@@ -120,63 +107,20 @@ export default async function HomePage({ searchParams }) {
               </article>
             </div>
           </div>
-
-          <div className="hero-player-wrap" data-parallax data-speed="0.08">
-            <MediaPlayer
-              type={mainWork.media.type}
-              title={`${mainWork.title} / Showreel`}
-              poster={mainWork.media.poster}
-              sources={[
-                { src: mainWork.media.src, type: mainWork.media.type === "video" ? "video/mp4" : "audio/mpeg" },
-                { src: mainWork.media.fallbackSrc, type: mainWork.media.type === "video" ? "video/mp4" : "audio/mpeg" }
-              ]}
-            />
-          </div>
         </div>
+        <div className="hero-line hero-line-left" />
+        <div className="hero-line hero-line-right" />
       </section>
 
-      <section className="ticker-section">
-        <div className="container">
-          <div className="ticker-track">
-            <div className="ticker-run">
-              {clientBadges.concat(clientBadges).map((item, idx) => (
-                <span key={`run-a-${item}-${idx}`}>{item}</span>
-              ))}
-            </div>
-            <div className="ticker-run" aria-hidden="true">
-              {clientBadges.concat(clientBadges).map((item, idx) => (
-                <span key={`run-b-${item}-${idx}`}>{item}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="manifesto" id="manifesto">
-        <div className="container">
-          <div className="section-head">
-            <h2 className="title">{t.home.philosophy}</h2>
-            <p className="subtitle">{t.home.philosophySub}</p>
-          </div>
-          <div className="manifesto-grid">
-            {philosophyItems[lang].map((item) => (
-              <article className="manifesto-card" key={item.title} data-parallax data-speed="0.05">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section id="showreel">
-        <div className="container">
-          <div className="section-head">
-            <h2 className="title">{t.home.showreelTitle}</h2>
-            <p className="subtitle">{t.home.showreelSub}</p>
-          </div>
+        <ScrollReveal>
+          <div className="container">
+            <div className="section-head">
+              <h2 className="title">{t.home.showreelTitle}</h2>
+              <p className="subtitle">{t.home.showreelSub}</p>
+            </div>
 
-          <div className="media-grid">
             <MediaPlayer
               type={secondWork.media.type}
               title={`${secondWork.title} / Campaign Breakdown`}
@@ -186,65 +130,90 @@ export default async function HomePage({ searchParams }) {
                 { src: secondWork.media.fallbackSrc, type: secondWork.media.type === "video" ? "video/mp4" : "audio/mpeg" }
               ]}
             />
-            <MediaPlayer
-              type="audio"
-              title={lang === "en" ? "Urban Pulse / Layers" : "Urban Pulse / Слои"}
-              sources={[
-                { src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", type: "audio/mpeg" }
-              ]}
-              showWave
-            />
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section id="featured">
-        <div className="container">
-          <div className="section-head">
-            <h2 className="title">{t.home.featuredTitle}</h2>
-            <p className="subtitle">{t.home.featuredSub}</p>
+        <ScrollReveal>
+          <div className="container">
+            <div className="section-head">
+              <h2 className="title">{t.home.featuredTitle}</h2>
+              <p className="subtitle">{t.home.featuredSub}</p>
+            </div>
+            <div className="works-grid">
+              {featuredWorks.map((item, i) => (
+                <ScrollReveal key={item.slug} delay={i * 120}>
+                  <WorkCard item={item} lang={lang} />
+                </ScrollReveal>
+              ))}
+            </div>
+            <div className="section-cta">
+              <Link className="btn btn-primary" href={withLang("/works", lang)}>
+                {t.common.allWorks}
+              </Link>
+            </div>
           </div>
-          <div className="works-grid">
-            {featuredWorks.map((item) => (
-              <WorkCard key={item.slug} item={item} lang={lang} />
-            ))}
-          </div>
-          <div className="section-cta">
-            <Link className="btn btn-primary" href={withLang("/works", lang)}>
-              {t.common.allWorks}
-            </Link>
-          </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section id="process">
-        <div className="container split-grid">
-          <article className="panel-block">
-            <div className="section-head compact">
-              <h2 className="title">{t.home.processTitle}</h2>
+        <ScrollReveal>
+          <div className="container">
+            <div className="section-head">
+              <h2 className="title">{lang === "en" ? "PROCESS" : "ПРОЦЕСС"}</h2>
             </div>
-            <InteractiveTimeline steps={processItems[lang]} />
-          </article>
+            <div className="process-block">
+              <InteractiveTimeline steps={processItems[lang]} />
+            </div>
+          </div>
+        </ScrollReveal>
+      </section>
 
-          <article className="panel-block" id="contacts">
-            <div className="section-head compact">
-              <h2 className="title">{t.nav.contacts}</h2>
+      <section id="contacts" className="contacts-section">
+        <ScrollReveal>
+          <div className="container">
+            <div className="contacts-horizontal">
+            <div className="contacts-info">
+              <h2 className="title small">{t.nav.contacts}</h2>
+              <p className="subtitle">
+                hello@deverx.studio<br />
+                Telegram: @deverxsd<br />
+                {lang === "en" ? "Moscow / Remote Worldwide" : "Москва / Remote Worldwide"}
+              </p>
+              <div className="btn-row">
+                <a className="btn btn-primary" href="mailto:hello@deverx.studio">
+                  {lang === "en" ? "Send email" : "Написать на почту"}
+                </a>
+                <Link className="btn btn-ghost" href={withLang("/about", lang)}>
+                  {t.nav.about}
+                </Link>
+              </div>
             </div>
-            <p className="subtitle">
-              hello@deverx.studio<br />
-              Telegram: @deverxsd<br />
-              {lang === "en" ? "Moscow / Remote Worldwide" : "Москва / Remote Worldwide"}
-            </p>
-            <div className="btn-row">
-              <a className="btn btn-primary" href="mailto:hello@deverx.studio">
-                {lang === "en" ? "Send email" : "Написать на почту"}
-              </a>
-              <Link className="btn btn-ghost" href={withLang("/about", lang)}>
-                {t.nav.about}
-              </Link>
+            <div className="contacts-brief">
+              <h3 className="title small">{lang === "en" ? "Quick Brief" : "Быстрый бриф"}</h3>
+              <LeadForm
+                lang={lang}
+                copy={{
+                  name: lang === "en" ? "Name" : "Имя",
+                  namePlaceholder: lang === "en" ? "Your name" : "Ваше имя",
+                  telegram: lang === "en" ? "Telegram" : "Telegram",
+                  telegramPlaceholder: lang === "en" ? "@username" : "@username",
+                  message: lang === "en" ? "Project details" : "Описание проекта",
+                  messagePlaceholder:
+                    lang === "en"
+                      ? "Goals, deadline, references, deliverables..."
+                      : "Цель, сроки, референсы, нужные версии...",
+                  submit: lang === "en" ? "Open Telegram brief" : "Открыть бриф в Telegram",
+                  sending: lang === "en" ? "Opening..." : "Открываю...",
+                  success: lang === "en" ? "Telegram chat opened with prefilled brief." : "Открылся Telegram с заполненным брифом.",
+                  error: lang === "en" ? "Could not open Telegram. Try again." : "Не удалось открыть Telegram. Попробуйте еще раз."
+                }}
+              />
             </div>
-          </article>
+          </div>
         </div>
+        </ScrollReveal>
       </section>
 
       <footer className="footer">
