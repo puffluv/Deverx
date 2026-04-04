@@ -13,28 +13,33 @@ const sections = [
 export default function ScrollIndicator() {
   const [activeId, setActiveId] = useState("top");
 
+  const [visible, setVisible] = useState(false);
+
   useEffect(() => {
-    const els = sections
-      .map((s) => ({ id: s.id, el: document.getElementById(s.id) }))
-      .filter((s) => s.el);
+    const hasAll = sections.every((s) => document.getElementById(s.id));
+    setVisible(hasAll);
+    if (!hasAll) return;
 
-    if (!els.length) return;
+    const update = () => {
+      const offset = window.scrollY + window.innerHeight * 0.4;
+      let current = sections[0].id;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length) {
-          setActiveId(visible[0].target.id);
+      for (const s of sections) {
+        const el = document.getElementById(s.id);
+        if (el && el.offsetTop <= offset) {
+          current = s.id;
         }
-      },
-      { threshold: 0.25 }
-    );
+      }
 
-    els.forEach((s) => observer.observe(s.el));
-    return () => observer.disconnect();
+      setActiveId(current);
+    };
+
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => window.removeEventListener("scroll", update);
   }, []);
+
+  if (!visible) return null;
 
   return (
     <nav className="scroll-indicator" aria-label="Section navigation">

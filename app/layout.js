@@ -1,5 +1,6 @@
 ﻿import { Syne, Space_Grotesk } from "next/font/google";
 import UltraEffects from "../components/UltraEffects";
+import ScrollIndicator from "../components/ScrollIndicator";
 import "./globals.css";
 
 const syne = Syne({
@@ -32,6 +33,7 @@ export default function RootLayout({ children }) {
     <html lang="ru">
       <body className={`${syne.variable} ${spaceGrotesk.variable}`}>
         {children}
+        <ScrollIndicator />
         <UltraEffects />
       </body>
     </html>

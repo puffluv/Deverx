@@ -7,7 +7,6 @@ import InteractiveTimeline from "../components/InteractiveTimeline";
 import LeadForm from "../components/LeadForm";
 import HeroEqualizer from "../components/HeroEqualizer";
 import ScrollReveal from "../components/ScrollReveal";
-import ScrollIndicator from "../components/ScrollIndicator";
 import { getWorks } from "../lib/works";
 import { getLang, i18n, withLang } from "../lib/i18n";
 
@@ -67,8 +66,6 @@ export default async function HomePage({ searchParams }) {
   return (
     <main>
       <SiteHeader lang={lang} nav={t.nav} homeAnchors />
-
-      <ScrollIndicator />
 
       <section className="hero hero-centered" id="top">
         <HeroEqualizer />
