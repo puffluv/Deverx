@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -39,17 +39,23 @@ export default function SiteHeader({ lang, nav, homeAnchors = true }) {
           DEVERX<span>SOUND</span>
         </Link>
 
-        <button
-          type="button"
-          className={`menu-toggle ${open ? "open" : ""}`}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((prev) => !prev)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <div className="header-right">
+          <Link className="lang-switch nav-link-style" href={switchLangHref()}>
+            {lang === "en" ? "RU" : "EN"}
+          </Link>
+
+          <button
+            type="button"
+            className={`menu-toggle ${open ? "open" : ""}`}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
 
         <nav className={`nav ${open ? "nav-open" : ""}`}>
           <Link href={buildHref("/")}>{nav.home}</Link>
@@ -59,7 +65,7 @@ export default function SiteHeader({ lang, nav, homeAnchors = true }) {
           <Link href={buildHref("/works")}>{nav.works}</Link>
           <Link href={buildHref("/about")}>{nav.about}</Link>
           <Link href={homeAnchors ? hash("contacts") : buildHref("/about")}>{nav.contacts}</Link>
-          <Link className="lang-switch" href={switchLangHref()}>
+          <Link className="lang-switch lang-switch-desktop" href={switchLangHref()}>
             {lang === "en" ? "RU" : "EN"}
           </Link>
         </nav>

@@ -52,7 +52,6 @@ export default async function WorksPage({ searchParams }) {
               sortLabel: t.works.sortLabel,
               sortNewest: t.works.sortNewest,
               sortOldest: t.works.sortOldest,
-              sortClient: t.works.sortClient,
               found: t.works.found
             }}
           />
